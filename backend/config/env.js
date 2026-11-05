@@ -22,7 +22,7 @@ if (!fs.existsSync(rootEnv) && !fs.existsSync(localEnv)) {
 
 export const config = {
   port: parseInt(process.env.PORT, 10) || 5000,
-  mongodbUri: process.env.MONGODB_URI?.trim() || 'mongodb+srv://nitin:Nitin%40123@cluster0.9b1ue15.mongodb.net/marketmate?retryWrites=true&w=majority',
+  mongodbUri: process.env.MONGODB_URI?.trim() ,
   openrouter: {
     apiKey: process.env.OPENROUTER_API_KEY?.trim() || '',
     model: process.env.OPENROUTER_MODEL?.trim() || 'mistralai/mistral-small-3.1-24b-instruct'
