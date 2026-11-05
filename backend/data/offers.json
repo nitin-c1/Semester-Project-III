@@ -1,0 +1,90 @@
+[
+  {
+    "id": "camp_1793077170974_w0th",
+    "businessId": "biz_default",
+    "businessName": "My Business",
+    "name": "Diwali Offer",
+    "description": "",
+    "startDate": "2026-10-27",
+    "expiryDate": "2026-11-26",
+    "maxTotalClaims": 500,
+    "status": "Active",
+    "redemptionSlug": "diwali-offer-mir5u",
+    "subOffers": [
+      {
+        "id": "sub_1793077110727_0",
+        "campaignId": "camp_1793077170974_w0th",
+        "title": "15% Off Everything",
+        "description": "Flat 15% off on all items",
+        "discountType": "percentage",
+        "discountValue": "15",
+        "minimumPurchaseAmount": 299,
+        "maximumDiscountAmount": 150,
+        "maxClaims": null,
+        "status": "Active",
+        "validity": {
+          "inheritMain": true
+        },
+        "displayOrder": 1,
+        "createdAt": "2026-10-27T04:59:30.974Z",
+        "updatedAt": "2026-10-27T04:59:30.974Z"
+      },
+      {
+        "id": "sub_1793077110727_1",
+        "campaignId": "camp_1793077170974_w0th",
+        "title": "₹100 Flat Cashback",
+        "description": "Instant discount on orders above ₹499",
+        "discountType": "fixed",
+        "discountValue": "100",
+        "minimumPurchaseAmount": 499,
+        "maximumDiscountAmount": null,
+        "maxClaims": 50,
+        "status": "Active",
+        "validity": {
+          "inheritMain": true
+        },
+        "displayOrder": 2,
+        "createdAt": "2026-10-27T04:59:30.974Z",
+        "updatedAt": "2026-10-27T04:59:30.974Z"
+      },
+      {
+        "id": "sub_1793077144391_2",
+        "campaignId": "camp_1793077170974_w0th",
+        "title": "Off 20%",
+        "description": "",
+        "discountType": "percentage",
+        "discountValue": "20",
+        "minimumPurchaseAmount": null,
+        "maximumDiscountAmount": null,
+        "maxClaims": null,
+        "status": "Active",
+        "validity": {
+          "inheritMain": true
+        },
+        "displayOrder": 3,
+        "createdAt": "2026-10-27T04:59:30.974Z",
+        "updatedAt": "2026-10-27T04:59:30.974Z"
+      },
+      {
+        "id": "sub_1793077145231_3",
+        "campaignId": "camp_1793077170974_w0th",
+        "title": "Off 20%",
+        "description": "",
+        "discountType": "percentage",
+        "discountValue": "20",
+        "minimumPurchaseAmount": null,
+        "maximumDiscountAmount": null,
+        "maxClaims": null,
+        "status": "Active",
+        "validity": {
+          "inheritMain": true
+        },
+        "displayOrder": 4,
+        "createdAt": "2026-10-27T04:59:30.974Z",
+        "updatedAt": "2026-10-27T04:59:30.974Z"
+      }
+    ],
+    "createdAt": "2026-10-27T04:59:30.974Z",
+    "updatedAt": "2026-10-27T04:59:30.974Z"
+  }
+]

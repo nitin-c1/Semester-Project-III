@@ -1,0 +1,92 @@
+# Project Overview – MarketMate AI (Teckstack)
+
+## Purpose
+MarketMate AI is an AI‑powered marketing‑campaign and promotional‑offer generator aimed at small‑ and medium‑size enterprises (SMEs). It accepts a description of an offer and, based on user‑selected language, tone, channel, and festival context, produces a ready‑to‑send promotional message.
+
+---
+
+## High‑Level Architecture
+- **Backend (`backend/`)** – Node.js + Express REST API
+  - **Controllers** – HTTP entry points (`aiController.js`, `campaignController.js`, …)
+  - **Services** – Core business logic; `aiService.js` builds prompts and calls the OpenRouter LLM.
+  - **Config** – Centralised environment handling (`config/env.js`, `config/openrouter.js`).
+  - **Database** – MongoDB via Mongoose (`models/*.js`).
+  - **Integrations** – Twilio SMS (optional) and Nodemailer for email.
+- **Frontend (`frontend/`)** – React 18 + Vite + Tailwind CSS SPA
+  - UI components for creating campaigns, selecting language/tone, and viewing generated messages.
+  - Calls backend API (`/api/ai/generate`) using `fetch`.
+
+---
+
+## Core Algorithm (AI Message Generation)
+1. **Input Validation** – Ensure `prompt` (offer description) is non‑empty.
+2. **Configuration Load** – Pull OpenRouter API key & model from `.env` via `config/openrouter.js`.
+3. **Language & Script Determination**
+   - Map the selected language to its official script name (e.g., Hindi → Devanagari).
+   - If `scriptStyle` is `Roman`, construct a Roman‑transliteration instruction.
+4. **Festival Instruction** – Append festival‑specific greetings when `festival` is provided.
+5. **Tone Instruction** – Choose a pre‑written tone block (Friendly, Premium, Urgent, …).
+6. **System Prompt Construction** – Assemble a detailed system prompt that:
+   - Sets the AI role (multilingual marketing copywriter).
+   - Embeds CHANNEL, BUSINESS, LANGUAGE, FESTIVAL, TONE.
+   - Enforces critical rules (use `{{name}}`, stay in target language/script, include emojis, etc.).
+7. **User Prompt** – Summarise offer details and context for the model.
+8. **OpenRouter Call** – POST to `https://openrouter.ai/api/v1/chat/completions` with:
+   - Model from config (default `mistralai/mistral-small-3.1-24b-instruct`).
+   - `temperature: 0.7`, `max_tokens: 500`.
+9. **Response Handling** – Extract `choices[0].message.content`, trim, and return to the client.
+10. **Error Propagation** – Convert HTTP errors or empty responses into clear error messages.
+
+---
+
+## Methodology & Design Decisions
+- **Prompt‑Engineering Centric** – All business logic lives in prompt construction; the LLM does the heavy lifting.
+- **Modular Separation** – Backend handles orchestration, security, and external APIs; frontend focuses on UX.
+- **Config‑Driven** – `.env` files (root and `backend/.env`) control ports, API keys, Twilio credentials, and model selection.
+- **Extensible Language Support** – Adding a new language only requires a mapping entry in `aiService.js`.
+- **Safety Rules** – The system prompt explicitly forbids invented promo terms, enforces language/script compliance, and limits output to plain text.
+- **Scalable Deployment** – The two workspaces can be containerised independently; the API is stateless.
+- **Testing Approach** – Controllers are thin; unit‑tests can mock `aiService.generateOfferMessage`.
+
+---
+
+## Key Files & Their Roles
+| Path | Role |
+|------|------|
+| `backend/controllers/aiController.js` | Express route handler for `/api/ai/generate`. |
+| `backend/services/aiService.js` | Prompt construction + OpenRouter call (core algorithm). |
+| `backend/config/openrouter.js` | Exposes endpoint, model, and API key. |
+| `backend/models/*.js` | Mongoose schemas for Campaign, Offer, Redemption, etc. |
+| `frontend/src/pages/*` | React pages – campaign creation, message view, analytics. |
+| `frontend/src/services/analysisEngine.js` | Wrapper around backend API calls. |
+| `README.md` | High‑level project description and quick‑start instructions. |
+
+---
+
+## Running the Project
+```bash
+# Install deps
+npm install
+npm --prefix backend install
+npm --prefix frontend install
+
+# Set up environment (copy example and fill keys)
+cp backend/.env.example backend/.env
+# edit backend/.env with OPENROUTER_API_KEY, TWILIO_*, etc.
+
+# Start both servers concurrently
+npm run dev   # defined in root package.json (uses concurrently)
+```
+The backend listens on `http://localhost:5000`; the frontend on `http://localhost:5173`.
+
+---
+
+## Extensibility Checklist
+- [ ] Add new language → update `languageInstruction` mapping.
+- [ ] Support additional channels (e.g., Email) → extend tone/CTA blocks.
+- [ ] Swap LLM model → change `defaultModel` in `.env`.
+- [ ] Persist generated messages → create a Mongoose `Message` model and store results.
+
+---
+
+*This file was generated automatically to give you a full picture of the “Teckstack” (MarketMate AI) project, its algorithms, methodology, and structure.*
