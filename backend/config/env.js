@@ -31,7 +31,6 @@ export const config = {
   frontendUrl,
   corsOrigin: process.env.CORS_ORIGIN?.trim() || '',
   openrouter: {
-  openrouter: {
     apiKey: process.env.OPENROUTER_API_KEY?.trim() || '',
     model: process.env.OPENROUTER_MODEL?.trim() || 'mistralai/mistral-small-3.1-24b-instruct'
   },
