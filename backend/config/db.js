@@ -15,7 +15,9 @@ export async function connectDB() {
   }
 
   try {
-    const conn = await mongoose.connect(uri);
+    const conn = await mongoose.connect(uri, {
+      serverSelectionTimeoutMS: 10000
+    });
     isConnected = true;
     console.log(`🍃 MongoDB Connected: ${conn.connection.host} / ${conn.connection.name} ✅`);
   } catch (err) {

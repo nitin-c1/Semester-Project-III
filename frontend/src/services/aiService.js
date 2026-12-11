@@ -1,3 +1,5 @@
+import { apiRequest } from './api';
+
 // Frontend AI Service calling the Backend API
 export async function generateOfferMessage({
   prompt,
@@ -22,27 +24,13 @@ export async function generateOfferMessage({
     festival
   };
 
-  // Try calling the proxied /api/generate-offer, fallback to http://localhost:5000 directly if needed
-  let response;
-  try {
-    response = await fetch('/api/generate-offer', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-  } catch {
-    // If relative proxy fails, attempt direct port 5000
-    response = await fetch('http://localhost:5000/api/generate-offer', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-  }
+  const data = await apiRequest('/api/generate-offer', {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
 
-  const data = await response.json().catch(() => ({}));
-
-  if (!response.ok || !data.success) {
-    throw new Error(data.error || `Server Error (${response.status})`);
+  if (!data?.success) {
+    throw new Error(data?.error || 'Failed to generate offer message.');
   }
 
   return data.message;
@@ -50,8 +38,7 @@ export async function generateOfferMessage({
 
 export async function checkBackendHealth() {
   try {
-    const res = await fetch('/api/health').catch(() => fetch('http://localhost:5000/api/health'));
-    return await res.json();
+    return await apiRequest('/api/health');
   } catch {
     return { status: 'offline', hasApiKey: false };
   }

@@ -21,8 +21,8 @@ export function getEmailTransporter() {
       pass: pass || ''
     },
     tls: {
-      // Do not fail on invalid certificates during development
-      rejectUnauthorized: false
+      // Enforce strict TLS in production unless explicitly overridden
+      rejectUnauthorized: config.isProduction && process.env.SMTP_ALLOW_SELF_SIGNED !== 'true'
     }
   };
 

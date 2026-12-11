@@ -19,10 +19,13 @@ build/
 # Environment variables – keep secret
 .env
 .env.*
+!.env.example
 backend/.env
 backend/.env.*
+!backend/.env.example
 frontend/.env
 frontend/.env.*
+!frontend/.env.example
 
 # Log files
 npm-debug.log*
@@ -47,9 +50,12 @@ Thumbs.db
 # yarn.lock
 # pnpm-lock.yaml
 
-# Cache directories
+# Cache & deployment directories
 .npm
 .cache
+.vercel
+.netlify
+*.tsbuildinfo
 
 # Test coverage
 coverage/
@@ -70,6 +76,15 @@ temp/
 # SQLite databases (if any)
 *.sqlite
 *.sqlite3
+
+# -------------------------------
+# Python
+# -------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
 
 # End of .gitignore
 

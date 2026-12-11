@@ -115,7 +115,7 @@ Tone: ${tone}`;
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${apiKey}`,
-      'HTTP-Referer': 'http://localhost:5173',
+      'HTTP-Referer': openRouterConfig.siteUrl,
       'X-Title': 'MarketMate AI Multilingual Messenger'
     },
     body: JSON.stringify({

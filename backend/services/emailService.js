@@ -11,8 +11,9 @@ export function buildOfferEmailTemplate({
   message = '',
   offerCode = '',
   ctaText = 'Claim Offer Now',
-  ctaLink = 'http://localhost:5173'
+  ctaLink = config.frontendUrl
 }) {
+  const resolvedCtaLink = ctaLink || config.frontendUrl;
   // Convert newlines in message into formatted paragraphs / spans
   const formattedMessage = message
     .split('\n')
@@ -74,7 +75,7 @@ export function buildOfferEmailTemplate({
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                 <tr>
                   <td align="center" style="padding-top: 8px; padding-bottom: 16px;">
-                    <a href="${ctaLink}" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 14px 32px; border-radius: 10px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);">
+                    <a href="${resolvedCtaLink}" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 14px 32px; border-radius: 10px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);">
                       ${ctaText} &rarr;
                     </a>
                   </td>
@@ -116,7 +117,7 @@ export async function sendSingleEmail({
   customerName = '',
   businessName = '',
   offerCode = '',
-  ctaLink = ''
+  ctaLink = config.frontendUrl
 }) {
   if (!to || !to.trim()) {
     throw new Error('Recipient email address is required.');
@@ -140,7 +141,7 @@ export async function sendSingleEmail({
       headline: subject || 'Special Promotional Offer',
       message,
       offerCode,
-      ctaLink
+      ctaLink: ctaLink || config.frontendUrl
     });
 
   const mailOptions = {
@@ -192,7 +193,7 @@ export async function sendBulkEmails({
   message = '',
   businessName = 'MarketMate',
   offerCode = '',
-  ctaLink = 'http://localhost:5173'
+  ctaLink = config.frontendUrl
 }) {
   if (!Array.isArray(recipients) || recipients.length === 0) {
     throw new Error('No recipients provided for bulk email campaign.');

@@ -9,20 +9,27 @@ const __dirname = path.dirname(__filename);
 const localEnv = path.resolve(__dirname, '../.env');
 const rootEnv = path.resolve(__dirname, '../../.env');
 
-// Load root .env first, then local backend .env to allow local overrides
+// Priority: host/shell process.env > backend/.env > root .env (dotenv skips already-set vars by default)
+if (fs.existsSync(localEnv)) {
+  dotenv.config({ path: localEnv });
+}
 if (fs.existsSync(rootEnv)) {
   dotenv.config({ path: rootEnv });
-}
-if (fs.existsSync(localEnv)) {
-  dotenv.config({ path: localEnv, override: true });
 }
 if (!fs.existsSync(rootEnv) && !fs.existsSync(localEnv)) {
   dotenv.config();
 }
 
+const nodeEnv = process.env.NODE_ENV?.trim() || 'development';
+const frontendUrl = (process.env.FRONTEND_URL?.trim() || 'http://localhost:5173').replace(/\/+$/, '');
+
 export const config = {
+  nodeEnv,
+  isProduction: nodeEnv === 'production',
   port: parseInt(process.env.PORT, 10) || 5000,
-  mongodbUri: process.env.MONGODB_URI?.trim() || 'mongodb+srv://nitin:Nitin%40123@cluster0.9b1ue15.mongodb.net/marketmate?retryWrites=true&w=majority',
+  mongodbUri: process.env.MONGODB_URI?.trim() || '',
+  frontendUrl,
+  corsOrigin: process.env.CORS_ORIGIN?.trim() || '',
   openrouter: {
     apiKey: process.env.OPENROUTER_API_KEY?.trim() || '',
     model: process.env.OPENROUTER_MODEL?.trim() || 'mistralai/mistral-small-3.1-24b-instruct'
