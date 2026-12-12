@@ -49,7 +49,7 @@ export default function Sidebar() {
           {!isSidebarCollapsed && (
             <div className="truncate min-w-0">
               <span className="font-semibold text-sm tracking-tight text-zinc-950 dark:text-white block truncate">
-                OfferMate<span className="text-indigo-600 dark:text-indigo-400 font-bold"> AI</span>
+                MarketMate<span className="text-indigo-600 dark:text-indigo-400 font-bold"> AI</span>
               </span>
               <span className="text-[11px] text-zinc-400 dark:text-zinc-500 truncate block">
                 {business.name || 'Marketing Workspace'}

@@ -31,7 +31,7 @@ export default function AiInsightsCard({ insights = [], onFilterCohort }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 relative z-10">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-indigo-500/10 text-indigo-400 text-[11px] font-semibold uppercase tracking-wider mb-2 border border-indigo-500/20">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-400" /> OfferMate AI Demographics Intelligence
+            <Sparkles className="w-3.5 h-3.5 text-indigo-400" /> MarketMate AI Demographics Intelligence
           </div>
           <h3 className="font-semibold text-base tracking-tight text-white">
             Smart Segmentation Recommendations

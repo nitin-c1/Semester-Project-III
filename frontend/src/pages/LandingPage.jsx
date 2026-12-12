@@ -34,7 +34,7 @@ export default function LandingPage() {
   const faqs = [
     {
       q: 'What types of Excel customer files can I upload?',
-      a: 'OfferMate supports standard .xlsx, .xls, and .csv files. The system automatically detects and maps column headers like Age, Gender, Area/City, Customer Name, Phone, and Total Spend, even if column names vary.'
+      a: 'MarketMate supports standard .xlsx, .xls, and .csv files. The system automatically detects and maps column headers like Age, Gender, Area/City, Customer Name, Phone, and Total Spend, even if column names vary.'
     },
     {
       q: 'Is customer data kept private and secure?',
@@ -42,11 +42,11 @@ export default function LandingPage() {
     },
     {
       q: 'Which languages are supported for AI offer generation?',
-      a: 'OfferMate currently supports 7 languages: English, Hindi, Marathi, Gujarati, Tamil, Telugu, and Bengali, with native script and Roman transliteration options, plus cultural and festive context (Diwali, Navratri, Eid, New Year).'
+      a: 'MarketMate currently supports 7 languages: English, Hindi, Marathi, Gujarati, Tamil, Telugu, and Bengali, with native script and Roman transliteration options, plus cultural and festive context (Diwali, Navratri, Eid, New Year).'
     },
     {
       q: 'How does WhatsApp message dispatch work?',
-      a: 'OfferMate builds direct click-to-chat links formatted for WhatsApp Web and WhatsApp Desktop. Each recipient receives a pre-filled, personalized message including their name and specific offer variables.'
+      a: 'MarketMate builds direct click-to-chat links formatted for WhatsApp Web and WhatsApp Desktop. Each recipient receives a pre-filled, personalized message including their name and specific offer variables.'
     }
   ];
 
@@ -62,7 +62,7 @@ export default function LandingPage() {
             </div>
             <div className="flex items-center gap-2">
               <span className="font-semibold text-base tracking-tight text-zinc-900 dark:text-white">
-                OfferMate<span className="text-indigo-600 dark:text-indigo-400"> AI</span>
+                MarketMate<span className="text-indigo-600 dark:text-indigo-400"> AI</span>
               </span>
               <span className="hidden sm:inline-flex text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200/60 dark:border-zinc-700/60">
                 v1.4
@@ -202,7 +202,7 @@ export default function LandingPage() {
               </div>
 
               <div className="text-[11px] font-mono text-zinc-400 hidden sm:block">
-                app.offermate.ai
+                app.marketmate.ai
               </div>
             </div>
 
@@ -262,7 +262,7 @@ export default function LandingPage() {
                     </div>
                     <div className="bg-[#EFEAE2] dark:bg-zinc-950 p-4 rounded-xl border border-zinc-300 dark:border-zinc-800 text-xs text-zinc-900 dark:text-zinc-100 space-y-2 font-sans shadow-xs">
                       <div className="font-bold text-emerald-700 dark:text-emerald-400">
-                        ✨ Shubh Diwali from OfferMate Bakery! 🪔
+                        ✨ Shubh Diwali from MarketMate Bakery! 🪔
                       </div>
                       <p className="leading-relaxed">
                         Namaste <strong>Aarav</strong>! Make your celebrations extra sweet with our signature festive hampers.
@@ -495,7 +495,7 @@ export default function LandingPage() {
               to="/bulk-messaging"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-100 shadow-sm transition"
             >
-              <span>Open OfferMate Studio</span>
+              <span>Open MarketMate Studio</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -507,10 +507,10 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-md bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 flex items-center justify-center text-xs font-bold">
-              O
+              M
             </div>
             <span className="font-semibold text-zinc-800 dark:text-zinc-200">
-              OfferMate AI
+              MarketMate AI
             </span>
             <span>• Promotional Marketing Platform</span>
           </div>

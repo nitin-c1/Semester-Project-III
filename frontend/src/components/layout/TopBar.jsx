@@ -29,7 +29,7 @@ export default function TopBar() {
   } = useAppStore();
 
   const currentMeta = PAGE_TITLES[location.pathname] || {
-    title: 'OfferMate Workspace',
+    title: 'MarketMate Workspace',
     subtitle: 'Promotional marketing assistant'
   };
 

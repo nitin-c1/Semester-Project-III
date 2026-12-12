@@ -48,7 +48,7 @@ export default function MobileDrawer() {
             </div>
             <div>
               <span className="font-semibold text-sm tracking-tight text-zinc-900 dark:text-white">
-                OfferMate AI
+                MarketMate AI
               </span>
               <span className="text-[10px] text-zinc-400 block">{business.name || 'Workspace'}</span>
             </div>
