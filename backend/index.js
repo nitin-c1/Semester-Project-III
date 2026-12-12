@@ -24,8 +24,10 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = config.port;
 
-// Connect to MongoDB Database
-connectDB();
+// Warm up MongoDB in persistent environments; serverless handlers also await connectDB() per request
+if (!process.env.VERCEL) {
+  connectDB();
+}
 
 // Allow configured origins in split deployments; allow all if CORS_ORIGIN is not explicitly restricted
 const allowedOrigins = config.corsOrigin
@@ -52,6 +54,12 @@ app.use(
 );
 app.use(express.json());
 
+// Ensure MongoDB connection is ready (essential for serverless cold starts)
+app.use('/api', async (req, res, next) => {
+  await connectDB();
+  next();
+});
+
 // Mount modular routes
 app.use('/api', healthRoutes);
 app.use('/api', aiRoutes);
@@ -74,26 +82,38 @@ if (fs.existsSync(frontendIndexPath)) {
   app.get(/^(?!\/api(?:\/|$)).*/, (req, res) => {
     res.sendFile(frontendIndexPath);
   });
+} else {
+  app.get('/', (req, res) => {
+    res.json({
+      success: true,
+      service: 'MarketMate AI Backend API',
+      health: '/api/health'
+    });
+  });
 }
 
 // Global Error Handler
 app.use(errorHandler);
 
-// Start Server
-const server = app.listen(PORT, () => {
-  console.log(`\n🚀 Backend server running on http://localhost:${PORT}`);
-  console.log(`🤖 Active Model: ${openRouterConfig.defaultModel}`);
-  console.log(`🔑 OpenRouter Key: ${openRouterConfig.hasApiKey ? 'Configured ✅' : 'Missing ❌'}`);
-  console.log(`📧 Nodemailer Email: ${isEmailConfigured() ? `Configured ✅ (${config.email.user})` : 'Pending Credentials ⚠️ (Add EMAIL_USER & EMAIL_PASS in .env)'}`);
-  console.log(`Ready to handle requests. Press Ctrl+C to stop.\n`);
-});
+// Start standalone HTTP server only outside Vercel serverless runtime
+if (!process.env.VERCEL) {
+  const server = app.listen(PORT, () => {
+    console.log(`\n🚀 Backend server running on http://localhost:${PORT}`);
+    console.log(`🤖 Active Model: ${openRouterConfig.defaultModel}`);
+    console.log(`🔑 OpenRouter Key: ${openRouterConfig.hasApiKey ? 'Configured ✅' : 'Missing ❌'}`);
+    console.log(`📧 Email Service: ${isEmailConfigured() ? `Configured ✅ (${config.email.user || config.email.from || 'API'})` : 'Pending Credentials ⚠️ (Add EMAIL_USER/EMAIL_PASS or BREVO_API_KEY)'}`);
+    console.log(`Ready to handle requests. Press Ctrl+C to stop.\n`);
+  });
 
-server.on('error', (err) => {
-  if (err.code === 'EADDRINUSE') {
-    console.error(`\n❌ [PORT CONFLICT] Port ${PORT} is already in use by another process.`);
-    console.error(`👉 Solution: Stop the existing process running on port ${PORT} or change PORT in .env\n`);
-  } else {
-    console.error(`\n❌ Server failed to start:`, err.message || err);
-  }
-  process.exit(1);
-});
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(`\n❌ [PORT CONFLICT] Port ${PORT} is already in use by another process.`);
+      console.error(`👉 Solution: Stop the existing process running on port ${PORT} or change PORT in .env\n`);
+    } else {
+      console.error(`\n❌ Server failed to start:`, err.message || err);
+    }
+    process.exit(1);
+  });
+}
+
+export default app;
